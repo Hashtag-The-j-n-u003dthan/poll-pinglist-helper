@@ -1,0 +1,31 @@
+{
+  "name": "poll-pinglist-helper",
+  "version": "1.0.0",
+  "description": "poll pinglist helper ;3",
+  "homepage": "https://github.com/Hashtag-The-j-n-u003dthan/poll-pinglist-helper#readme",
+  "bugs": {
+    "url": "https://github.com/Hashtag-The-j-n-u003dthan/poll-pinglist-helper/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hashtag-The-j-n-u003dthan/poll-pinglist-helper.git"
+  },
+  "author": "@clover_not_used on Discord",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo \"npm building up\" && npm exec tsc -- --project .\\tsconfig.json",
+    "js": "echo \"node booting up\" && node --env-file=.env .\\src\\index.js",
+    "dev": "echo \"npm building up (then running)\" && npm exec tsc -- --project .\\tsconfig.json && echo \"builded. node is booting\" && node --env-file=.env .\\src\\index.js"
+  },
+  "license": "ISC",
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "discord.js": "^14.27.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.1",
+    "typescript": "^7.0.2"
+  }
+}
