@@ -1,4 +1,4 @@
-import { ApplicationCommandType, ContextMenuCommandBuilder, MessageFlags } from "discord.js"
+import { ApplicationCommandType, ContextMenuCommandBuilder, InteractionContextType, MessageFlags } from "discord.js"
 import type { CommandModule } from "../commands.d.ts";
 
 const name = "Ping poll pinglist!";
@@ -6,7 +6,8 @@ const retval: CommandModule<ContextMenuCommandBuilder> = {
     name: name,
     data: new ContextMenuCommandBuilder()
         .setName(name)
-        .setType(ApplicationCommandType.Message),
+        .setType(ApplicationCommandType.Message)
+        .setContexts(InteractionContextType.BotDM, InteractionContextType.Guild, InteractionContextType.PrivateChannel),
     async execute(interaction) {
         const poll = interaction.targetMessage.poll;
         if (poll === null) {
