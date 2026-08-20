@@ -1,4 +1,4 @@
-import { ApplicationCommandType, ContextMenuCommandBuilder, InteractionContextType, MessageFlags } from "discord.js"
+import { ApplicationCommandType, ApplicationIntegrationType, ContextMenuCommandBuilder, InteractionContextType, MessageFlags } from "discord.js"
 import type { CommandModule } from "../commands.d.ts";
 
 const name = "Ping poll pinglist!";
@@ -7,6 +7,7 @@ const retval: CommandModule<ContextMenuCommandBuilder> = {
     data: new ContextMenuCommandBuilder()
         .setName(name)
         .setType(ApplicationCommandType.Message)
+        .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(InteractionContextType.BotDM, InteractionContextType.Guild, InteractionContextType.PrivateChannel),
     async execute(interaction) {
         const poll = interaction.targetMessage.poll;
@@ -28,12 +29,11 @@ const retval: CommandModule<ContextMenuCommandBuilder> = {
         } else if (poll.expiresAt && new Date(Date.now()) >= poll.expiresAt) {
             extra = "this poll expired make a new one\n"
         }
-        await interaction.deferReply();
         const peeps = await firstAnswer.voters.fetch();
         const id_list = [...peeps.keys()];
         if (id_list.length === 0) {
-            await interaction.followUp({
-                "content": `no-one has joined the pinglist yet :(`,
+            await interaction.reply({
+                "content": "no-one has joined the pinglist yet :(",
                 "flags": MessageFlags.Ephemeral
             });
             return;
@@ -42,7 +42,7 @@ const retval: CommandModule<ContextMenuCommandBuilder> = {
         const text = `-# ${pings}
 ${extra}\`${pings}\`
 \`\`\`${pings}\`\`\``;
-        await interaction.followUp(text); // follow up from the deferReply()
+        await interaction.reply(text);
     },
 };
 export default retval;

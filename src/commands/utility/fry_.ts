@@ -1,4 +1,4 @@
-import { MessageFlags, SlashCommandBuilder } from "discord.js"
+import { ApplicationIntegrationType, InteractionContextType, MessageFlags, SlashCommandBuilder } from "discord.js"
 import type { CommandModule } from "../../commands.d.ts";
 
 const name = "__frying_pan__";
@@ -20,7 +20,9 @@ const retval: CommandModule<SlashCommandBuilder> = {
     name: name,
     data: new SlashCommandBuilder()
         .setName(name)
-        .setDescription("i'm SO FRIED :smob:"),
+        .setDescription("i'm SO FRIED :smob:")
+                .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
+                .setContexts(InteractionContextType.BotDM, InteractionContextType.Guild, InteractionContextType.PrivateChannel),
     immediateResponse: immediateResponse,
     execute: execute
 };
