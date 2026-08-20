@@ -12,7 +12,7 @@ const execute: CommandModule<SlashCommandBuilder>['execute'] = async (interactio
     if (!response) {
         return;
     }
-    await interaction.followUp({ content: `"girls hitting me with a frying pan\\n>~<" - nova`, flags: MessageFlags.Ephemeral });
+    await interaction.followUp({ content: `["girls hitting me with a frying pan\\n>~<" - nova](https://discord.com/channels/1203527044957208596/1292568071512260741/1538575942941802538)`, flags: MessageFlags.Ephemeral });
     await interaction.editReply(`${immediateResponse.content}\n(are you into it or something :3)`);
 };
 
