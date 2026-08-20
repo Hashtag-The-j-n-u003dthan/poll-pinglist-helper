@@ -30,9 +30,8 @@ meow_danger_zone.isTextBased()===${meow_danger_zone.isTextBased()}
 && meow_danger_zone.isDMBased()===${meow_danger_zone.isDMBased()}
 `.trim().replace(/\n/g,' '));}
             await meow_danger_zone.send("<@1003938403563352146> loaded :3");
-            const msg = await meow_danger_zone.send("<@1457037170136191041> do you want cuddles :pleading_face:");
-            await new Promise(f => setTimeout(f, 1000));
-            msg.reply("Actaully no you dont get a say I'm cuddling you anyways >:3");
+            const msg = await meow_danger_zone.send("<@1457037170136191041> *cuddle*");
+            msg.react('\u{1f97a}')
         }
     } catch (e) {
         console.error("meow number not reset",e)
