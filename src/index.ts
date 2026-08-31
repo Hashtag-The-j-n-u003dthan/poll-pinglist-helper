@@ -42,7 +42,6 @@ import { submit, allCommandsInfo, slashCommand, onRightClick } from "./registerC
 
 import meow from "./commands/utility/meow.js"; slashCommand(meow);
 // import user from "./commands/utility/user.js"; slashCommand(user);
-import fry_ from "./commands/utility/fry_.js"; slashCommand(fry_);
 
 import rightClick from "./commands/rightClick.js"; onRightClick(rightClick);
 
