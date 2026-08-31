@@ -20,22 +20,6 @@ client.on(Events.ClientReady, async (c) => {
         name: "specifically the first option of your polls",
         type: ActivityType.Watching,
     });
-    // `Meow number reset!` in #meow-danger-zone
-    try {
-        const meow_danger_zone = client.channels.cache.get("1383688612557885501");
-        if (typeof meow_danger_zone !== "undefined") {
-            const assertable = meow_danger_zone.isTextBased() && !meow_danger_zone.isDMBased();
-            if (!assertable) {throw Error(`
-meow_danger_zone.isTextBased()===${meow_danger_zone.isTextBased()}
-&& meow_danger_zone.isDMBased()===${meow_danger_zone.isDMBased()}
-`.trim().replace(/\n/g,' '));}
-            await meow_danger_zone.send("<@1003938403563352146> loaded :3");
-            const msg = await meow_danger_zone.send("<@1457037170136191041> *cuddle*");
-            msg.react('\u{1f97a}')
-        }
-    } catch (e) {
-        console.error("meow number not reset",e)
-    }
 });
 
 import { submit, allCommandsInfo, slashCommand, onRightClick } from "./registerCommands.js";
